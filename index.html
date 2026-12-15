@@ -448,6 +448,10 @@ section.batik-bg,footer.batik-bg{background-color:var(--forest)}
 .hero .scene{position:absolute;inset:0;overflow:hidden}
 .hero video.herovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .hero::before{background:linear-gradient(rgba(8,23,15,.35),rgba(8,23,15,.15) 35%,rgba(8,23,15,.9))}
+#gamelan{padding:96px 0 80px;border-top:1px solid var(--gold)}
+#gamelan .sec-head{text-align:center;margin-left:auto;margin-right:auto}
+.gamelan-box{max-width:760px;margin:0 auto;padding:30px 18px;border:1px solid var(--gold);background:rgba(8,23,15,.6)}
+.gamelan-box .keys{margin-bottom:22px}
 </style>
 </head>
 <body class="batik-bg">
@@ -483,6 +487,7 @@ section.batik-bg,footer.batik-bg{background-color:var(--forest)}
   <a href="#day1" data-go="day1"><span>02</span>Day one</a>
   <a href="#day2" data-go="day2"><span>03</span>Day two</a>
   <a href="#standards" data-go="standards"><span>04</span>Standards &amp; makers</a>
+  <a href="#gamelan" data-go="gamelan"><span>♪</span>Play the gamelan</a>
   <a href="#moments" data-go="moments"><span>05</span>Make it yours</a>
   <a href="#plan" data-go="plan"><span>06</span>The plan <em id="pickCount">0 chosen</em></a>
 </nav>
@@ -662,6 +667,21 @@ section.batik-bg,footer.batik-bg{background-color:var(--forest)}
 </section>
 
 <!-- ===== MAKE IT YOURS ===== -->
+<!-- ===== INTERACTIVE GAMELAN ===== -->
+<section id="gamelan" data-num="Gamelan" data-name="Play the gamelan">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Interactive · the gamelan</span>
+      <h2>Play the gamelan, <em>one bronze note at a time</em></h2>
+      <p class="lede">Tap a key to hear the bronze. Or press the button for a short phrase. Turn your sound on first.</p>
+    </div>
+    <div class="gamelan-box">
+      <div class="keys" id="keys"></div>
+      <div class="row" style="justify-content:center"><button class="btn solid" id="phrase" type="button">Play a short phrase</button></div>
+    </div>
+  </div>
+</section>
+
 <section id="moments" class="batik-bg" data-num="05" data-name="Make it yours">
   <div class="wrap">
     <div class="sec-head">
@@ -742,7 +762,6 @@ section.batik-bg,footer.batik-bg{background-color:var(--forest)}
   <div id="mod-bow"><div class="range" style="margin-top:0"><svg class="target" viewBox="0 0 340 120" aria-hidden="true"><g fill="none" stroke="#B06A4F" stroke-width="2"><circle cx="292" cy="60" r="40"/><circle cx="292" cy="60" r="26"/><circle cx="292" cy="60" r="12" fill="#B8924A"/></g><g id="arrow" stroke="#E0C484" stroke-width="3" fill="#E0C484"><path d="M12 60H112" fill="none"/><path d="M122 60l-18-7v14z"/><path d="M12 60L2 50h14l10 10-10 10H2z"/></g></svg><button id="draw"><span id="drawText" style="color:#1F251F">Hold to draw</span></button><p id="shotMsg" class="lead" role="status"></p></div></div>
   <div id="mod-shadow"><div class="stage" id="stage"><div id="puppet" data-art="shadow"></div></div><input class="slider" id="near" type="range" min="60" max="135" value="94" aria-label="Puppet size"></div>
   <div id="mod-batik"><div class="tabs" id="motifs"><button aria-pressed="true" data-m="kawung">Kawung</button><button aria-pressed="false" data-m="parang">Parang</button><button aria-pressed="false" data-m="cloud">Mega Mendung</button></div><canvas id="cloth" aria-label="Batik canvas"></canvas><div class="row" id="dyes"></div><div class="row"><button class="btn" id="fill">Fill the cloth</button><button class="btn" id="clear">Clear</button></div></div>
-  <div id="mod-gamelan"><div class="keys" id="keys"></div><div class="row"><button class="btn" id="phrase">Play a short phrase</button></div></div>
   <div id="mod-regions"><div class="tabs" role="tablist" aria-label="Region"><button role="tab" aria-selected="true" data-region="west">West Java</button><button role="tab" aria-selected="false" data-region="central">Central Java</button></div><div class="map"><svg viewBox="0 0 700 250" role="img" aria-label="Simplified, stylised map of Java"><path class="land" d="M18 92L50 62 92 70 128 42 178 58 232 54 285 80 342 90 392 72 430 62 462 84 510 92 548 86 590 108 640 112 682 142 676 178 640 168 632 190 590 178 535 184 480 168 430 172 392 156 340 166 285 150 232 156 190 140 135 136 88 112 40 124 62 102Z"/><path class="zone on" id="zWest" fill="#B06A4F" d="M50 62L92 70 128 42 178 58 232 54 270 74 262 152 232 156 190 140 135 136 88 112 40 124 62 102 18 92Z"/><path class="zone" id="zCentral" fill="#B8924A" d="M270 74L285 80 342 90 392 72 430 62 446 73 430 172 392 156 340 166 285 150 262 152Z"/><text x="95" y="212">West Java</text><text x="298" y="212">Central Java</text></svg><p class="note" style="text-align:center">Stylised artwork, not to scale</p></div><p class="lead" id="regionText" aria-live="polite"></p><div class="tiles" id="regionTiles" style="margin-top:18px"></div></div>
   <div id="mod-people"><div class="legends" id="people" style="margin-top:0"></div></div>
   <div id="mod-time"><div class="sky-box" style="margin-top:0"><div class="scene" id="sky"></div></div><input class="slider" id="time" type="range" min="0" max="3" step="1" value="0" aria-label="Time of day"><p class="lead" id="timeText" aria-live="polite"></p></div>
