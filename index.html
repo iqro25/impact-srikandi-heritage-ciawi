@@ -452,6 +452,18 @@ section.batik-bg,footer.batik-bg{background-color:var(--forest)}
 #gamelan .sec-head{text-align:center;margin-left:auto;margin-right:auto}
 .gamelan-box{max-width:760px;margin:0 auto;padding:30px 18px;border:1px solid var(--gold);background:rgba(8,23,15,.6)}
 .gamelan-box .keys{margin-bottom:22px}
+/* ===== film pop-up ===== */
+.filmsec .screen{cursor:pointer}
+.filmsec .screen .filmthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.filmmodal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:rgba(3,9,6,.94);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;padding:56px 14px 24px}
+.filmmodal.open{opacity:1;visibility:visible}
+.filmstage{width:min(1100px,100%);aspect-ratio:16/9;background:#000;border:1px solid var(--gold);transform:scale(.94);transition:transform .4s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;justify-content:center;max-height:100%}
+.filmmodal.open .filmstage{transform:scale(1)}
+.filmstage video,.filmstage iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.filmclose{position:absolute;top:10px;right:14px;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:rgba(8,23,15,.7);color:var(--gold2);font-size:1.8rem;line-height:1;z-index:2}
+.filmempty{color:var(--ivory);text-align:center;padding:20px;font:italic 300 1.25rem/1.4 var(--serif)}
+.filmempty small{display:block;margin-top:10px;font:300 .8rem/1.5 var(--sans,inherit);color:rgba(240,232,218,.7);font-style:normal}
+body.film-open{overflow:hidden}
 </style>
 </head>
 <body class="batik-bg">
@@ -746,6 +758,10 @@ section.batik-bg,footer.batik-bg{background-color:var(--forest)}
   <p class="note"><a href="https://all.accor.com/hotel/9061/index.en.shtml" target="_blank" rel="noopener">Official hotel page ↗</a></p>
 </footer>
 
+<div class="filmmodal" id="filmModal" role="dialog" aria-modal="true" aria-label="Film">
+  <button class="filmclose" id="filmClose" type="button" aria-label="Close the film">&times;</button>
+  <div class="filmstage" id="filmStage"></div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet"><p class="kicker" id="mKick"></p><h3 id="mTitle"></h3><p id="mBody"></p><button class="btn" id="mClose">Close</button></div>
 </div>
@@ -789,7 +805,7 @@ const MY_MEDIA = {
   galleryBatik: "",
   heroVideo: "",       // MAIN TOP BACKGROUND (loops, silent). Already built in. To replace: paste a video link, e.g. "https://.../hero.mp4" or a file name like "hero.mp4" uploaded next to index.html
   heroPoster: "",      // optional cover picture shown while the video loads
-  filmVideo: "gm-conference-v7-music.MP4",       // THE FILM section: paste a video link or a file name, e.g. "film.mp4"
+  filmVideo: "",       // THE FILM section: paste a video link or a file name, e.g. "film.mp4"
   filmPoster: "",      // optional cover picture for the film, e.g. "film.jpg"
   youtubeID: "",        // only the ID: the part after "v=" in a YouTube link
   musicMP3: ""          // direct link to an .mp3 file
@@ -1081,12 +1097,45 @@ const keys=SCALE.map((f,i)=>{
   b.addEventListener('click',play); $('#keys').appendChild(b); return play;
 });
 $('#phrase').onclick=()=>{ audio(); [0,2,3,4,3,2,5].forEach((n,i)=>setTimeout(keys[n],i*420)); };
-/* ---------- FILM (your video goes in MY_MEDIA.filmVideo or MY_MEDIA.youtubeID) ---------- */
-if(MY_MEDIA.youtubeID){
-  $('#screen').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(MY_MEDIA.youtubeID)}?playsinline=1" title="Film" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-} else if(MY_MEDIA.filmVideo){
-  $('#screen').innerHTML=`<video src="${MY_MEDIA.filmVideo}" controls playsinline preload="metadata"${MY_MEDIA.filmPoster?` poster="${MY_MEDIA.filmPoster}"`:''}></video>`;
-}
+/* ---------- FILM: a thumbnail on the page, the video opens as a pop-up ----------
+   Put your video in MY_MEDIA.filmVideo (an .mp4 link or file name) or MY_MEDIA.youtubeID. */
+(function(){
+  const screen=$('#screen'), modal=$('#filmModal'), stage=$('#filmStage');
+  const hasVideo=!!(MY_MEDIA.filmVideo||MY_MEDIA.youtubeID);
+  if(MY_MEDIA.filmVideo && !MY_MEDIA.youtubeID){
+    const t=document.createElement('video'); t.className='filmthumb'; t.muted=true; t.preload='metadata'; t.setAttribute('playsinline',''); t.setAttribute('aria-hidden','true');
+    if(MY_MEDIA.filmPoster) t.poster=MY_MEDIA.filmPoster;
+    t.src=MY_MEDIA.filmVideo+(MY_MEDIA.filmVideo.indexOf('data:')===0?'':'#t=0.6');
+    screen.appendChild(t);
+  } else if(MY_MEDIA.filmPoster){ screen.style.background='#000 url("'+MY_MEDIA.filmPoster+'") center/cover'; }
+  const play=document.createElement('button'); play.type='button'; play.className='bigplay'; play.id='filmPlay'; play.setAttribute('aria-label','Play the film'); play.textContent='\u25B6';
+  screen.appendChild(play);
+  let last=null;
+  function open(){
+    last=document.activeElement; stage.innerHTML='';
+    if(MY_MEDIA.youtubeID){
+      stage.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(MY_MEDIA.youtubeID)+'?autoplay=1&playsinline=1&rel=0" title="Film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    } else if(MY_MEDIA.filmVideo){
+      const v=document.createElement('video'); v.controls=true; v.autoplay=true; v.setAttribute('playsinline',''); v.src=MY_MEDIA.filmVideo;
+      if(MY_MEDIA.filmPoster) v.poster=MY_MEDIA.filmPoster;
+      stage.appendChild(v); v.play&&v.play().catch(()=>{});
+    } else {
+      stage.innerHTML='<p class="filmempty">Your video goes here.<br><small>Open index.html and put the file name or link of your MP4 in <b>filmVideo</b>.</small></p>';
+    }
+    try{ setMusic(false); const mb=$('#musicBtn'); if(mb) mb.setAttribute('aria-pressed','false'); }catch(e){}
+    modal.classList.add('open'); document.body.classList.add('film-open'); $('#filmClose').focus();
+  }
+  function close(){
+    modal.classList.remove('open'); document.body.classList.remove('film-open');
+    const v=stage.querySelector('video'); if(v){ v.pause(); }
+    stage.innerHTML=''; if(last&&last.focus) last.focus();
+  }
+  play.onclick=open; screen.addEventListener('click',e=>{ if(e.target===screen||e.target.classList.contains('filmthumb')) open(); });
+  $('#filmClose').onclick=close;
+  modal.addEventListener('click',e=>{ if(e.target===modal||e.target===stage) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&modal.classList.contains('open')) close(); });
+  window.openFilm=open;
+})();
 
 /* ---------- TIME OF DAY ---------- */
 function setTime(t){ $('#sky').innerHTML=landscape(t,'terraces'); $('#timeText').textContent=PALETTES[t].name; }
@@ -1504,10 +1553,7 @@ function renderAll(){ renderDays(); renderBoard(); renderPlan(); renderBudget();
 renderAll();
 addEventListener('scroll',()=>{ $('#tray').classList.toggle('show',trayOn()); },{passive:true});
 
-$('#watchFilm').onclick=()=>{
-  $('#film').scrollIntoView({block:'start'});
-  setTimeout(()=>{ const v=$('#screen video'); if(v){ setMusic(false); v.play().catch(()=>{}); } },700);
-};
+$('#watchFilm').onclick=()=>{ openFilm(); };
 </script>
 </body>
 </html>
