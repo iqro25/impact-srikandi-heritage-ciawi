@@ -239,7 +239,8 @@ footer{text-align:center;padding:70px 22px calc(50px + env(safe-area-inset-botto
 .sec-head h2{font-size:clamp(2.2rem,9vw,4.2rem)}
 .sec-head .lede,.lede{font-family:var(--serif);font-size:clamp(1.2rem,4.4vw,1.5rem);line-height:1.5;margin-top:16px}
 .tip{font-size:.86rem;opacity:.8;margin-top:10px}
-.chapters{list-style:none;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.chapters{list-style:none;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:600px){.chapters{grid-template-columns:repeat(2,1fr)}}
 .chapters a{display:block;text-decoration:none;border:1px solid rgba(184,146,74,.55);padding:18px;height:100%;transition:background .3s}
 .chapters a:hover{background:rgba(184,146,74,.14)}
 .chapters .cn{font:italic 300 1.6rem var(--serif);color:var(--terra)}
@@ -265,7 +266,7 @@ footer{text-align:center;padding:70px 22px calc(50px + env(safe-area-inset-botto
 .light .eyebrow{color:var(--terra)}
 .daybody{padding:60px 0}
 .agenda{border:1px solid rgba(31,37,31,.25);padding:6px 18px 14px;margin-bottom:40px;background:#fffaf0}
-.agenda summary{cursor:pointer;font:italic 300 1.5rem var(--serif);color:var(--terra);padding:14px 0;min-height:44px}
+.agenda .agenda-title{font:italic 300 1.5rem/1.3 var(--serif);color:var(--terra);padding:14px 0 6px}
 .agenda .theme{margin-top:14px}
 .arow{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(31,37,31,.12);font-size:.92rem}
 .arow .tm{flex:none;width:74px;font-weight:500;color:var(--terra);font-size:.8rem}
@@ -474,6 +475,35 @@ body.film-open{overflow:hidden}
 @media(max-width:480px){.hero .hostline{gap:14px;letter-spacing:.22em}.hero .hostline .brandslot{min-width:72px}}
 .hero .hostline .brandslot .accorlogo{height:44px;max-width:150px}
 @media(min-width:900px){.hero .hostline .brandslot .accorlogo{height:58px;max-width:190px}}
+.hikayat{margin:34px auto 0;max-width:760px;text-align:left;border-top:1px solid rgba(224,196,132,.45);padding-top:26px}
+.hikayat .eyebrow{text-align:center}
+.hikayat h4{text-align:center;font-size:clamp(2rem,7vw,3rem);color:var(--ivory)}
+.hikayat .hk-lede{text-align:center;margin:10px auto 22px!important}
+.acts{list-style:none;display:grid;gap:14px}
+.acts li{border-left:2px solid var(--gold);padding:4px 0 4px 16px}
+.acts .act-n{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+.acts b{display:block;font:500 1.45rem/1.2 var(--serif);color:var(--ivory);margin:2px 0 4px}
+.mainevent .acts p{margin:0;max-width:none;font:300 .95rem/1.6 var(--sans);color:rgba(243,236,221,.9)}
+.mainevent .hikayat .note{text-align:center;margin-top:20px;font:300 .8rem/1.5 var(--sans);opacity:.75}
+@media(min-width:760px){.acts{grid-template-columns:1fr 1fr;gap:18px 26px}}
+.sgrid{display:grid;gap:16px;grid-template-columns:1fr}
+.sflip{display:block;width:100%;height:430px;perspective:1200px;text-align:left;padding:0}
+.sflip-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .9s}
+.sflip[aria-pressed="true"] .sflip-in{transform:rotateY(180deg)}
+.sface{position:absolute;inset:0;display:flex;flex-direction:column;padding:24px 22px;border:1px solid var(--gold);outline:1px solid rgba(184,146,74,.35);outline-offset:-7px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sfront{background:rgba(8,23,15,.72);color:var(--ivory);align-items:center;justify-content:center;text-align:center;gap:6px}
+.sfront .sicon{width:120px;height:120px;margin-bottom:14px}
+.sfront .sicon svg{width:100%;height:100%}
+.sface b{display:block;font:500 1.5rem/1.2 var(--serif);color:inherit}
+.sface small{margin-top:auto;padding-top:12px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.sfront small{margin-top:16px}
+.sback{background:var(--paper);color:var(--ink);transform:rotateY(180deg);overflow:auto}
+.sback .act-n{color:var(--terra)}
+.sback b{margin:4px 0 10px;color:var(--ink)}
+.sback .stxt{font:300 .95rem/1.65 var(--sans)}
+.sback small{color:var(--terra)}
+@media(min-width:760px){.sgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.sgrid{grid-template-columns:repeat(3,1fr)}.hikayat{max-width:1000px}}
 </style>
 </head>
 <body class="batik-bg">
@@ -510,8 +540,6 @@ body.film-open{overflow:hidden}
   <a href="#day2" data-go="day2"><span>03</span>Day two</a>
   <a href="#standards" data-go="standards"><span>04</span>Standards &amp; makers</a>
   <a href="#gamelan" data-go="gamelan"><span>♪</span>Play the gamelan</a>
-  <a href="#moments" data-go="moments"><span>05</span>Make it yours</a>
-  <a href="#plan" data-go="plan"><span>06</span>The plan <em id="pickCount">0 chosen</em></a>
 </nav>
 <div id="wipe" class="batik-bg" aria-hidden="true"><p class="kicker" id="wipeNum"></p><b id="wipeName"></b></div>
 
@@ -521,11 +549,10 @@ body.film-open{overflow:hidden}
   <div class="scene" data-art="dawn"></div>
   <div class="wrap">
     <span class="hostline"><span id="brandSlot" class="brandslot">ACCOR</span><i></i><span class="hostname">PULLMAN CIAWI<br>VIMALA HILLS</span></span>
-    <span class="eyebrow">General Manager Conference 2027 · Indonesia · Puncak, West Java</span>
+    <span class="eyebrow">General Manager Conference 2027 · Indonesia · Ciawi, West Java</span>
     <h1>IMPACT</h1>
-    <p class="tag-id">SRIKANDI — The Soul of Heritage</p>
-    <p class="lede">A woman lifts her bow and an old story wakes. Two days of food, music, craft and the highlands of Java, around the IMPACT programme, with the Awarding Night Dinner as the main event and SRIKANDI as its main performance.</p>
-    <p class="note" style="margin-top:12px">An original storytelling concept for the General Manager Conference, hosted at Pullman Ciawi Vimala Hills</p>
+    <p class="lede">The art of Indonesian hospitality, through the spirit of heritage.<br>Three days of culture, nature and meaningful connections in the heart of West Java.</p>
+    <p class="note" style="margin-top:12px">A celebration of heritage and hospitality, hosted by Pullman Ciawi Vimala Hills Resort Spa &amp; Convention.</p>
     <div class="hero-cta">
       <a class="btn solid" href="#overview" data-go="overview">Begin</a>
       <button class="btn" id="watchFilm" type="button">▶ Watch the film</button>
@@ -533,7 +560,7 @@ body.film-open{overflow:hidden}
     <div class="stats">
       <div><b>2</b><span>days, one story</span></div>
       <div><b>7</b><span>chapters of heritage, from legend to craft</span></div>
-      <div><b id="statIdeas">0</b><span>moments in this plan</span></div>
+      <div><b id="statIdeas">0</b><span>heritage moments</span></div>
       <div><b>0</b><span>printed menus, zero single use plastic (concept)</span></div>
     </div>
   </div>
@@ -557,12 +584,10 @@ body.film-open{overflow:hidden}
       <p class="lede">For the General Managers of Indonesia gathering at Pullman Ciawi Vimala Hills. Srikandi, the archer princess of Javanese wayang, carries one story from the first gong at the opening to the last pledge at the closing. Everything happens inside the resort, around the real IMPACT programme. Nothing here changes the agenda; heritage moments sit beside it.</p>
     </div>
     <ol class="chapters">
-      <li><a href="#arrival" data-go="arrival"><span class="cn">01</span><b>Arrival</b><span>A welcome at the door: greeted in their own language, with a warm drink and the gunungan.</span></a></li>
-      <li><a href="#day1" data-go="day1"><span class="cn">02</span><b>Day one</b><span>IMPACT through Purpose and Governance &amp; Profitability, then the Awarding Night Dinner, the main event, with SRIKANDI as the main performance.</span></a></li>
+      <li><a href="#arrival" data-go="arrival"><span class="cn">01</span><b>Arrival</b><span>A welcome at the door, then the welcome cocktail and dinner at Mad Cow.</span></a></li>
+      <li><a href="#day1" data-go="day1"><span class="cn">02</span><b>Day one</b><span>IMPACT through Purpose, Governance &amp; Profitability and Commercial Growth, then the Awarding Night Dinner, the main event, with SRIKANDI as the main performance.</span></a></li>
       <li><a href="#day2" data-go="day2"><span class="cn">03</span><b>Day two</b><span>IMPACT through Innovation, People &amp; Partnerships and Guests.</span></a></li>
       <li><a href="#standards" data-go="standards"><span class="cn">04</span><b>Standards and makers</b><span>Safety, allergens and sustainability, and the hands behind each object.</span></a></li>
-      <li><a href="#moments" data-go="moments"><span class="cn">05</span><b>Make it yours</b><span>Add, remove or swap moments. The whole book rebuilds.</span></a></li>
-      <li><a href="#plan" data-go="plan"><span class="cn">06</span><b>The plan</b><span>Timeline, health check, lead times and a budget frame.</span></a></li>
     </ol>
     <div class="takehome batik-bg">
       <span class="eyebrow">What the leaders take home</span>
@@ -572,31 +597,12 @@ body.film-open{overflow:hidden}
         <div><b>Ideas for their own hotels</b><p>The pattern cocktails, the zero proof twins, the batik pledge: each idea is cheap to copy in any hotel.</p></div>
       </div>
     </div>
-    <p class="tip" style="margin-top:18px">How to read it: the scenes move on their own; a few invite a tap or a drag (the bow, the shadow screen, the bronze keys, the batik cloth). Every moment has a Swap button that replaces it in place. Heritage moments are concept ideas, not confirmed arrangements.</p>
+    <p class="tip" style="margin-top:18px">How to read it: the scenes move on their own; a few invite a tap or a drag (the bow, the shadow screen, the bronze keys, the batik cloth). Heritage moments are concept ideas, not confirmed arrangements.</p>
   </div>
 </section>
 
 <div class="ribbon" aria-hidden="true"><div>IMPACT · SRIKANDI, THE SOUL OF HERITAGE · GENERAL MANAGER CONFERENCE 2027 · PULLMAN CIAWI VIMALA HILLS · IMPACT · SRIKANDI, THE SOUL OF HERITAGE · GENERAL MANAGER CONFERENCE 2027 · PULLMAN CIAWI VIMALA HILLS · &nbsp;</div></div>
 
-<!-- ===== ARC ===== -->
-<section id="arc" data-num="Arc" data-name="The arc of the days">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Overview · the arc of the whole programme</span>
-      <h2>Where the emotion peaks, <em>hour by hour</em></h2>
-      <p class="lede">Drawn live from the moments you choose. Two peaks carry the memory: the opening and the Awarding Night Dinner, the main event of the conference. Swap a moment anywhere and watch the curve rise or fall.</p>
-    </div>
-    <div class="box">
-      <svg id="arcSvg" viewBox="0 0 1100 330" role="img" aria-label="Intensity of experience across arrival and both days">
-        <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B8924A" stop-opacity=".4"/><stop offset="1" stop-color="#B8924A" stop-opacity="0"/></linearGradient></defs>
-        <g stroke="rgba(243,236,221,.12)"><line x1="40" y1="60" x2="1080" y2="60"/><line x1="40" y1="140" x2="1080" y2="140"/><line x1="40" y1="220" x2="1080" y2="220"/><line x1="190" y1="30" x2="190" y2="280"/><line x1="700" y1="30" x2="700" y2="280"/></g>
-        <g fill="#B8B09A" font-family="Jost, sans-serif" font-size="13" text-anchor="middle"><text x="115" y="305">ARRIVAL</text><text x="445" y="305">DAY 1 · PURPOSE TO THE AWARDING NIGHT DINNER</text><text x="890" y="305">DAY 2 · INNOVATION AND GUESTS</text></g>
-        <path id="arcFill" fill="url(#ga)"/><path id="arcLine" fill="none" stroke="#E0C484" stroke-width="3"/>
-        <g id="arcMarks" font-family="Jost, sans-serif" font-size="13" fill="#F3ECDD"></g>
-      </svg>
-    </div>
-  </div>
-</section>
 
 <!-- ===== ARRIVAL ===== -->
 <section class="band" id="arrival" data-num="01" data-name="Arrival">
@@ -605,36 +611,23 @@ body.film-open{overflow:hidden}
     <span class="num">01</span>
     <span class="eyebrow">General Manager Conference · Arrival · check in</span>
     <h2>A welcome at <em>the door</em></h2>
-    <p class="lede">Delegates arrive and settle in. Before a word of the programme, each one is greeted in their own language and handed a warm drink.</p>
+    <p class="lede">Delegates arrive and settle in. Before a word of the programme, each one is greeted in their own language and handed a warm drink. In the evening, the welcome cocktail and dinner at Mad Cow.</p>
   </div>
 </section>
-<div id="d0" hidden></div>
+<section class="daybody light"><div class="wrap" id="d0"></div></section>
 
 <!-- ===== DAY 1 ===== -->
 <section class="band" id="day1" data-num="02" data-name="Day 1">
   <div class="scene" data-art="day"></div>
   <div class="wrap">
     <span class="num">02</span>
-    <span class="eyebrow">General Manager Conference · Day 1 · Purpose, Governance &amp; Profitability</span>
+    <span class="eyebrow">General Manager Conference · Day 1 · Monday, 1 February 2027 · Purpose, Governance &amp; Profitability, Commercial Growth</span>
     <h2>A working day, then <em>the main event</em></h2>
-    <p class="lede">The programme runs as drafted. Heritage moments open the day, fill the breaks and carry the evening into the Awarding Night Dinner.</p>
+    <p class="lede">The programme runs as planned. Heritage moments open the day, fill the breaks and carry the evening into the Awarding Night Dinner.</p>
   </div>
 </section>
 <section class="daybody light"><div class="wrap" id="d1"></div></section>
 
-<section id="terrace" class="batik-bg" data-num="Plan" data-name="The Awarding Night Dinner plan">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Day 1 · Evening · plan, indicative</span>
-      <h2>The Awarding Night Dinner, <em>set out</em></h2>
-      <p class="lede">Only the moments you chose appear here. Tap a number to see what happens there. The drawing is a stylised diagram, not a survey of the venue.</p>
-    </div>
-    <div class="map-grid">
-      <div class="box"><svg id="mapSvg" viewBox="0 0 760 540" role="img" aria-label="Stylised plan of the Awarding Night Dinner"></svg></div>
-      <div class="legend" id="legend"></div>
-    </div>
-  </div>
-</section>
 
 <!-- ===== DAY 2 ===== -->
 <section class="band" id="day2" data-num="03" data-name="Day 2">
@@ -704,68 +697,19 @@ body.film-open{overflow:hidden}
   </div>
 </section>
 
-<section id="moments" class="batik-bg" data-num="05" data-name="Make it yours">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">05 · Make it yours</span>
-      <h2>Every moment, <em>all inside the resort</em></h2>
-      <p class="lede">Tap to choose the moments you like for the conference. Everything you choose is counted in the arc, the dinner plan and your plan; tap again to take it out. Or start from the signature set and adjust.</p>
-    </div>
-    <div class="presets">
-      <button class="btn solid" id="presetSig" type="button">Load the signature set</button>
-      <button class="btn" id="presetAll" type="button">Pick everything</button>
-      <button class="btn" id="clearList" type="button">Clear all</button>
-    </div>
-    <div id="ideaGroups" class="ideas"></div>
-  </div>
-</section>
 
-<!-- ===== PLAN ===== -->
-<section id="plan" class="light" data-num="06" data-name="Your plan">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">06 · The plan</span>
-      <h2>The plan your <em>choices just built</em></h2>
-      <p class="lede">Arrival and the two days in order, a health check, and when each long lead moment must start, counted back from a working opening date you can change.</p>
-    </div>
-    <div class="plan-days" id="planDays"></div>
-    <div class="panel"><span class="eyebrow">Health check</span><div class="checks" id="checks"></div></div>
-    <div class="panel">
-      <span class="eyebrow">Critical path · when each long lead moment must start</span>
-      <p class="tip">Working opening date: <input type="date" id="openDate" aria-label="Working opening date"> (change it when the real date is confirmed)</p>
-      <div class="gantt" id="critical"></div>
-    </div>
-    <div class="panel budget" id="budget"></div>
-    <div class="signoff">
-      <span class="brandmark">IMPACT</span>
-      <span style="font:italic 300 1.2rem var(--serif)">SRIKANDI — The Soul of Heritage</span>
-      <span class="eyebrow" style="color:var(--terra)">Prepared for the General Manager Conference 2027 · Indonesia</span>
-      <span>Pullman Ciawi Vimala Hills Resort Spa &amp; Convention</span>
-    </div>
-  </div>
-</section>
 </main>
 
-<div class="tray" id="tray" role="region" aria-label="Your selection">
-  <div class="tray-in">
-    <b><span id="trayN">0</span> moments</b>
-    <div class="tray-meter" id="trayMeter" aria-hidden="true"></div>
-    <span class="tray-txt" id="trayTxt"></span>
-    <button class="btn solid sm" id="copyList" type="button">Copy shortlist</button>
-    <a class="btn sm" href="#plan" data-go="plan">See your plan</a>
-  </div>
-  <textarea id="copyFallback" hidden readonly aria-label="Shortlist text to copy" style="width:100%;height:90px;margin-top:6px;font:16px var(--sans)"></textarea>
-</div>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="ribbon" aria-hidden="true"><div>IMPACT · VIMALA HILLS · 2027 · IMPACT · VIMALA HILLS · 2027 · IMPACT · VIMALA HILLS · 2027 · IMPACT · VIMALA HILLS · 2027 · &nbsp;</div></div>
+<div class="ribbon" aria-hidden="true"><div>IMPACT · CIAWI · 2027 · IMPACT · CIAWI · 2027 · IMPACT · CIAWI · 2027 · IMPACT · CIAWI · 2027 · &nbsp;</div></div>
 <footer class="batik-bg">
   <h3>IMPACT</h3>
   <p class="lead" style="margin-top:6px"><em>SRIKANDI — The Soul of Heritage</em></p>
   <p class="lead" style="margin:18px 0 28px">May her courage travel with you.</p>
   <a class="btn" href="#awakening" data-go="awakening">Return to the beginning ↑</a>
   <p class="note">Creative concept presentation, prepared for discussion. Not an official Pullman or Accor website. The programme is a draft: times, speakers and sessions are to be confirmed and may change. All heritage moments are concept ideas, subject to budget, permits, performer arrangements and the final programme. Diagrams are indicative. Artwork is original, contemporary illustration, not a record of traditional costume or puppet design.</p>
-  <p class="note"><a href="https://all.accor.com/hotel/9061/index.en.shtml" target="_blank" rel="noopener">Official hotel page ↗</a></p>
+  <p class="note"><a href="https://pullman-ciawi-vimalahills.com/" target="_blank" rel="noopener">Official hotel page ↗</a></p>
 </footer>
 
 <div class="filmmodal" id="filmModal" role="dialog" aria-modal="true" aria-label="Film">
@@ -1192,55 +1136,70 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ closeModals(); if(menu.classList.contains('open')) setMenu(false); }
   if($('#lightbox').classList.contains('open')){ if(e.key==='ArrowLeft') stepG(-1); if(e.key==='ArrowRight') stepG(1); }
 });
-/* The draft agenda, as supplied. Each item: [time, minutes, title, presenter, kind, format and who attends, note]
-   kind: plen = plenary, work = workshop, break = break or meal */
+/* The agenda, from the GM Conference 2027 rundown. Each item: [time, minutes, title, presenter, kind, format and who attends, note]
+   kind: plen = plenary, work = workshop, break = break or meal
+   PROG[0] shows in the Arrival chapter, PROG[1] in Day 1, PROG[2] in Day 2. */
 const PROG=[
- {name:'Day 1',blocks:[
+ {name:'the welcome evening',blocks:[
+  {theme:'Welcome evening · Mad Cow',items:[
+   ['6:00 PM','30 min','Welcome cocktail (standing)','','plen','Mad Cow',''],
+   ['6:30 PM','30 min','Welcome remarks','Garth','plen','',''],
+   ['7:00 PM','','Cocktail dinner and free time','','plen','Mad Cow','']
+  ]}
+ ]},
+ {name:'Day 1 · Monday, 1 February 2027',blocks:[
   {theme:'IMPACT through Purpose',items:[
-   ['8:30 AM','15 min','Opening, welcome and Asia update','Garth','plen','Presentation',''],
-   ['8:45 AM','30 min','Asia leadership panel and Asia priorities on screen behind, talk to the importance of brand audits','EXCOM (Garth, Ying Tse)','plen','Panel · All',''],
-   ['9:15 AM','30 min','In region specific item (add region objective of 2027)','VPO (Adi, Anto, Faris)','plen','Presentation · All',''],
-   ['9:45 AM','30 min','Guest speaker: insights, travel trends, if sponsor // Hospitality AI speaker (how to apply AI on guest experience perspective)','e.g. Amadeus / to be confirmed','plen','Presentation · All',''],
-   ['10:15 AM','30 min','Morning tea','','break','','']
+   ['8:00 AM','15 min','Opening, welcome and Asia update','Garth','plen','Presentation',''],
+   ['8:15 AM','30 min','Asia leadership panel and Asia priorities: the importance of brand audits','EXCOM (Garth, Ying Tse)','plen','Panel',''],
+   ['8:45 AM','30 min','Region update and 2027 regional objectives','VPO (Adi, Anto, Faris), Wiwied · moderated by Utari','plen','Panel',''],
+   ['9:15 AM','30 min','Morning tea','','break','','']
   ]},
   {theme:'IMPACT through Governance & Profitability',items:[
-   ['10:45 AM','45 min','HMA 1 on 1','Yingtse','plen','Presentation',''],
-   ['11:30 AM','60 min','Workshops: How to present to owner · Cyber insurance (invite Lockton Singapore; Elyse Hynh, VP Risk) · Legal Risk Management & Guest Dispute Resolution','Guest speakers, to be confirmed','work','Workshop · groups of 3, random pull (give numbers of group)',''],
-   ['12:30 PM','10 min','Photo session','','break','',''],
-   ['12:40 PM','60 min','Lunch','','break','',''],
-   ['1:40 PM','30 min','Commercial strategy: what is coming, incl. Digital, Sales, Loyalty','Ollie, Lisa, Simo, Widya','plen','',''],
-   ['2:10 PM','30 min','Brand & Loyalty','Lisa, Simo, Widya','plen','',''],
-   ['2:40 PM','20 min','Accor Plus','Emilie','plen','',''],
-   ['3:00 PM','15 min','Afternoon tea','','break','',''],
-   ['3:15 PM','30 min','Finance update','Krish & Sophia','plen','Presentation · All',''],
-   ['3:45 PM','60 min','Finance workshops: Maximising GOP (20 min, Krish) · SSC (20 min, Amel) · Internal Control Audit (20 min, to be confirmed)','Krish, Amel, to be confirmed','work','Workshop · groups of 3, random pull',''],
-   ['4:45 PM','15 min','Suppliers session','','plen','Presentation · All',''],
-   ['5:00 PM','15 min','Q&A and closing','','plen','',''],
+   ['9:45 AM','45 min','HMA 1 on 1','Ying Tse','plen','Presentation',''],
+   ['10:30 AM','30 min','HMA license and insurance compliance','Adi, Anto, Faris','plen','Presentation',''],
+   ['11:00 AM','30 min','IBS presentation','Sofia, Nick Hilton','plen','Presentation',''],
+   ['11:30 AM','60 min','Workshops: Owner engagement · Total insurance · Legal risk management and guest dispute resolution','Adi, Anto, Faris · Lockton, Nick Hilton, Sofia · Swati','work','Workshop · rolling groups, 3 × 20 min',''],
+   ['12:30 PM','60 min','Lunch','','break','','']
+  ]},
+  {theme:'IMPACT through Commercial Growth',items:[
+   ['1:30 PM','5 min','Ice breaking','Life Fitness','plen','',''],
+   ['1:35 PM','45 min','Commercial strategy: what is coming in Digital, Sales and Loyalty','Ollie, Alice, Alper','plen','Presentation',''],
+   ['2:20 PM','60 min','Commercial workshop','To be confirmed','work','Workshop',''],
+   ['3:20 PM','15 min','Accor Plus','Emilie','plen','Presentation',''],
+   ['3:35 PM','15 min','Afternoon tea','','break','','']
+  ]},
+  {theme:'Finance',items:[
+   ['3:50 PM','30 min','Finance update','Krish, Sophia','plen','Presentation',''],
+   ['4:20 PM','60 min','Finance workshops: Maximising GOP · SSC · Internal control audit','Krish, Adi, Faris, Anto · Amel · Ayaz','work','Workshop · random groups, 3 × 20 min',''],
+   ['5:20 PM','15 min','Q&A and closing of Day 1','Garth','plen','',''],
    ['Evening','','Awarding Night Dinner','','plen','Time to be confirmed.','']
   ]}
  ]},
  {name:'Day 2',blocks:[
   {theme:'IMPACT through Innovation',items:[
-   ['8:30 AM','15 min','Opening','','plen','',''],
-   ['8:45 AM','45 min','IT update: where tech is going (guest, F&B, PMS and more)','Kostas','plen','Presentation · All',''],
-   ['9:30 AM','45 min','AI workshop: how to maximise Co-Pilot, premium and free, and example of how to use AI','Kostas','plen','Presentation · All',''],
-   ['10:15 AM','15 min','Morning tea','','break','',''],
-   ['10:30 AM','30 min','F&B updates: global trends, what is coming for the brand, trends and insights','Ben Creek','plen','Presentation',''],
-   ['11:00 AM','60 min','F&B workshops: Best Practice Hotels ideas (Ben Creek) · Localise F&B (guest speaker, to be confirmed) · How to Control Food Waste (to be confirmed)','Ben Creek, guest speaker, to be confirmed','work','Workshop · groups of 3, separated by PME',''],
-   ['12:00 PM','60 min','Lunch','','break','','']
+   ['8:00 AM','15 min','Opening of Day 2','Garth','plen','',''],
+   ['8:15 AM','30 min','IT update: where tech is going for guests, F&B and PMS','James','plen','Presentation',''],
+   ['8:45 AM','30 min','AI workshop: getting the most from Copilot, premium and free','Sophia','work','Workshop',''],
+   ['9:15 AM','30 min','Guest speaker: travel trends and AI in the guest experience','To be confirmed','plen','Presentation',''],
+   ['9:45 AM','15 min','Morning tea','','break','',''],
+   ['10:00 AM','30 min','F&B updates: global trends, brand and insights','Ben Creek','plen','Presentation',''],
+   ['10:30 AM','60 min','F&B workshops: Best practice hotel ideas · Localise F&B · Controlling food waste','Ben Creek, moderated by Utari · Indra Kantono · to be confirmed','work','Workshop · random groups, 3 × 20 min',''],
+   ['11:30 AM','30 min','Nespresso presentation','Nespresso','plen','Partner presentation',''],
+   ['12:00 PM','10 min','Group photo','','break','',''],
+   ['12:10 PM','50 min','Lunch','','break','','']
   ]},
   {theme:'IMPACT through People & Partnerships',items:[
-   ['1:00 PM','50 min','Developing talent and succession planning: fireside or panel chat about Horizon, and what is coming in the Academy','Ronald','plen','Presentation',''],
-   ['1:50 PM','30 min','To be confirmed','','plen','Presentation · All',''],
-   ['2:20 PM','30 min','To be confirmed','Ben','plen','Presentation or interview',''],
-   ['2:50 PM','30 min','To be confirmed','To be confirmed','work','Workshop · All',''],
-   ['3:20 PM','15 min','Suppliers session','','plen','',''],
-   ['4:10 PM','20 min','Afternoon tea','','break','','']
+   ['1:00 PM','50 min','Developing talent and succession planning: Horizon and what is coming in the Academy','Ronald','plen','Fireside chat',''],
+   ['1:50 PM','30 min','Sustainability objectives','Eden','plen','Presentation',''],
+   ['2:20 PM','60 min','Sustainability games','Eden','work','Workshop',''],
+   ['3:20 PM','20 min','Afternoon tea','','break','','']
   ]},
   {theme:'IMPACT through Guests',items:[
-   ['4:30 PM','50 min','To be confirmed','','work','Workshop · All',''],
-   ['4:30 PM','15 min','Community and charity showcase: each region shows what it is doing','Region','plen','Presentation · All',''],
-   ['4:45 PM','20 min','Closing','','work','Workshop · All','']
+   ['3:40 PM','30 min','Brand audit workshop','To be confirmed','work','Workshop',''],
+   ['4:10 PM','30 min','Partner presentation','UP Asia','plen','Presentation',''],
+   ['4:40 PM','30 min','Partner presentation','Diversey','plen','Presentation',''],
+   ['5:10 PM','15 min','Community and charity showcase: each region shows what it is doing','Regions','plen','Presentation',''],
+   ['5:25 PM','30 min','Closing and Best Practice Award','Garth','plen','','']
   ]}
  ]}
 ];
@@ -1338,17 +1297,50 @@ function card(id){
 /* ---------- the agenda panel at the top of each day ---------- */
 function agenda(di){
   const day=PROG[di];
-  let h=`<details class="agenda"><summary>The agenda for this day, draft</summary><p class="note" style="margin:0 0 4px">Draft programme. Times, speakers and sessions are to be confirmed and may change.</p>`;
+  let h=`<div class="agenda"><h3 class="agenda-title">The agenda for ${day.name}</h3><p class="note" style="margin:0 0 4px">Times, speakers and sessions may still change.</p>`;
   day.blocks.forEach(bl=>{
     h+=`<p class="theme">${bl.theme}</p>`;
     bl.items.forEach(it=>{ const mainEv=it[2]==='Awarding Night Dinner'; h+=`<div class="arow ${it[4]==='break'?'brk':''} ${mainEv?'main':''}"><span class="tm">${it[0]}${it[1]?'<small>'+it[1]+'</small>':''}</span><span><b>${it[2]||'Free time'}</b>${it[2]==='Awarding Night Dinner'?' <em class="badge">Main event</em>':''}${it[3]?'<small>'+it[3]+'</small>':''}${it[5]?'<small>'+it[5]+'</small>':''}</span></div>`; });
   });
-  return h+'</details>';
+  return h+'</div>';
 }
 
+/* character icons for the six chapters (original line drawings) */
+const CH_ICONS=[
+ /* I princess: crown and veil */
+ `<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#E0C484" stroke-width="2.4" stroke-linejoin="round"><path d="M30 62L36 34 50 50 60 26 70 50 84 34 90 62Z"/><path d="M30 62H90V70H30Z"/><circle cx="60" cy="24" r="3" fill="#E0C484"/><circle cx="36" cy="32" r="2.5" fill="#E0C484"/><circle cx="84" cy="32" r="2.5" fill="#E0C484"/><path d="M34 70Q28 96 40 108M86 70Q92 96 80 108M48 70Q46 92 60 100Q74 92 72 70"/></g></svg>`,
+ /* II student: bow and arrow */
+ `<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#E0C484" stroke-width="2.4" stroke-linecap="round"><path d="M44 16Q92 60 44 104"/><path d="M44 16V104" stroke-width="1.2"/><path d="M22 60H100"/><path d="M100 60L90 54M100 60L90 66" /><path d="M22 60L14 52M22 60L14 68M28 60L20 52M28 60L20 68"/></g></svg>`,
+ /* III guardian: the gate of Madukara */
+ `<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#E0C484" stroke-width="2.4" stroke-linejoin="round"><path d="M18 104V52L30 40V22L40 32 50 18V104"/><path d="M102 104V52L90 40V22L80 32 70 18V104"/><path d="M50 104V64Q60 54 70 64V104"/><path d="M10 104H110"/><path d="M60 30L64 40 60 50 56 40Z" fill="#E0C484"/></g></svg>`,
+ /* IV Amba: the spirit flame */
+ `<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#E0C484" stroke-width="2.4" stroke-linejoin="round"><path d="M60 14C74 34 88 46 88 70A28 28 0 0 1 32 70C32 56 40 48 46 40C48 52 54 56 58 58C56 42 54 28 60 14Z"/><path d="M60 64C66 72 70 76 70 84A10 10 0 0 1 50 84C50 76 56 72 60 64Z" fill="#E0C484" fill-opacity=".35"/><path d="M40 108H80" stroke-dasharray="2 6" stroke-linecap="round"/></g></svg>`,
+ /* V Kurusetra: arrow in the target */
+ `<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#E0C484" stroke-width="2.4"><circle cx="68" cy="62" r="34"/><circle cx="68" cy="62" r="22"/><circle cx="68" cy="62" r="9" fill="#E0C484" fill-opacity=".5"/><path d="M12 26L68 62" stroke-linecap="round"/><path d="M12 26L22 26M12 26L12 36M18 18L18 30M10 32L22 32" stroke-linecap="round"/></g></svg>`,
+ /* VI Srikandi today: the archer */
+ `<svg viewBox="80 30 330 500" aria-hidden="true">${archer('#E0C484','#B06A4F')}</svg>`
+];
 function mainEvent(){
   const e=document.createElement('div'); e.className='mainevent batik-bg';
-  e.innerHTML=`<span class="eyebrow">Evening · the main event</span><h3>The Awarding Night <em>Dinner</em></h3><p>The evening the whole conference builds toward: the awards and the dinner, with <b>SRIKANDI — The Soul of Heritage</b> as the main performance of the night. Time to be confirmed with the programme.</p>`;
+  const acts=[
+   ['I','The Princess of Pancala','Long ago, in the kingdom of Pancala, King Drupada had a daughter named Srikandi. Her sister Drupadi was famous for her grace, but Srikandi was different. While the court danced, she watched the archers in the courtyard. She did not want only a crown. She wanted a bow.'],
+   ['II','The Student of Arjuna','Srikandi went to Arjuna, the finest archer of the Pandawa, and asked him to teach her. At first her arrows fell short. She came back the next day, and the next. Slowly, patience became skill and skill became mastery, until her arrows flew as true as her teacher\'s. Between teacher and student a love was born, and Srikandi became Arjuna\'s wife.'],
+   ['III','The Guardian of Madukara','Srikandi was more than a wife. Arjuna trusted her to guard his kingdom of Madukara whenever he was away. She was spirited, outspoken and fearless, and no enemy who came to its gates found it unprotected.'],
+   ['IV','The Vow of Amba','Many years before, the great warrior Bisma had wronged a princess named Amba, and she died by his arrow. With her last breath she made a vow: one day she would return for him, through the courage of a woman warrior.'],
+   ['V','Kurusetra','Then came the Bharatayuda, the great war between the Pandawa and the Kurawa. On the field stood Bisma, the grandfather no warrior could defeat. The Pandawa sent Srikandi to face him. When Bisma looked at her, he saw the spirit of Amba standing beside her, and he lowered his bow. Srikandi drew, breathed and released. The unbeatable one fell, and an old vow was fulfilled.'],
+   ['VI','Her name today','The story lives on. In Indonesia, a woman of courage is still called a srikandi: someone who learns with patience, guards what she loves and, when the moment comes, aims true.']
+  ];
+  e.innerHTML=`<span class="eyebrow">Evening · the main event</span><h3>The Awarding Night <em>Dinner</em></h3><p>The evening the whole conference builds toward: the awards and the dinner, with <b>SRIKANDI — The Soul of Heritage</b> as the main performance of the night. Time to be confirmed with the programme.</p>
+  <div class="hikayat">
+    <span class="eyebrow">The story behind the performance</span>
+    <h4>Hikayat <em>Srikandi</em></h4>
+    <p class="hk-lede">The archer princess of Javanese wayang, in six chapters.</p>
+    <p class="hint" style="margin-bottom:14px">Tap a card to read its chapter</p>
+    <div class="sgrid">${acts.map((a,k)=>`<button type="button" class="sflip" aria-pressed="false" aria-label="Chapter ${a[0]}: ${a[1]}"><span class="sflip-in"><span class="sface sfront"><span class="sicon">${CH_ICONS[k]}</span><span class="act-n">Chapter ${a[0]}</span><b>${a[1]}</b><small>Tap to read</small></span><span class="sface sback" aria-hidden="true"><span class="act-n">Chapter ${a[0]}</span><b>${a[1]}</b><span class="stxt">${a[2]}</span><small>Tap to turn back</small></span></span></button>`).join('')}</div>
+    <p class="note">As told in Javanese wayang. Tellings of Srikandi differ between regions and between dalang.</p>
+  </div>`;
+  e.querySelectorAll('.sflip').forEach(b=>{ const f=b.querySelectorAll('.sface');
+    b.onclick=()=>{ const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on); f[0].setAttribute('aria-hidden',on); f[1].setAttribute('aria-hidden',!on); }; });
   return e;
 }
 function renderDays(){
@@ -1361,7 +1353,7 @@ function renderDays(){
       const mw=EL[o.id].querySelector('.modwrap'); if(mw) $('#parking').appendChild(mw.firstElementChild);
       EL[o.id].remove(); } });
     const frag=document.createDocumentFragment();
-    if(d>=1){ const ag=document.createElement('div'); ag.innerHTML=agenda(d-1); frag.appendChild(ag.firstChild); }
+    { const ag=document.createElement('div'); ag.innerHTML=agenda(d); frag.appendChild(ag.firstChild); }
     /* moment cards are no longer shown inside the day chapters */
     [].forEach(g=>{
       const slot=document.createElement('div'); slot.className='slot';
@@ -1408,7 +1400,6 @@ function onScroll(){
   $('#progress').style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;
   let now='awakening';
   $$('main>section[id]').forEach(s=>{ if(s.getBoundingClientRect().top < innerHeight*.4) now=s.id; });
-  $('#tray').classList.toggle('show', trayOn());
   $$('#menu a').forEach(a=>a.classList.toggle('current',a.dataset.go===now));
   if(scrollY < innerHeight) $('#awakening .scene').style.transform=`translateY(${scrollY*.25}px)`;
 }
@@ -1419,41 +1410,9 @@ if('IntersectionObserver' in window){
   $$('.reveal').forEach(el=>io.observe(el));
 } else $$('.reveal').forEach(el=>el.classList.add('in'));
 
-/* ---------- MAKE IT YOURS: the board and the tray ---------- */
-function renderBoard(){
-  $('#ideaGroups').innerHTML=GRPS.map(c=>{
-    const it=M.filter(m=>m[1]===c).map(m=>BY[m[0]]); if(!it.length) return '';
-    const n=it.filter(o=>picks.has(o.id)).length;
-    return `<div class="grp"><div class="grp-h"><span class="glyph">${GI[c]||''}</span><h3>${GLAB[c]||c}</h3><span class="mono">${n} of ${it.length} chosen</span></div><div class="grp-cards">${it.map(o=>{
-      const on=picks.has(o.id);
-      return `<button type="button" class="icard ${on?'on':''}" data-id="${o.id}" aria-pressed="${on}"><span class="hd"><span class="dots" title="${costTitle(o.cost)}">${DOTS[o.cost]}</span><span class="chk">${on?'✓':'+'}</span></span><b>${o.title}</b><p>${o.line}</p><span class="st">${on?'In the plan · '+DAYN[o.day]:'Tap to add'}</span></button>`;
-    }).join('')}</div></div>`;
-  }).join('');
-  const list=sorted(), n={1:0,2:0,3:0};
-  list.forEach(o=>n[COSTW[o.cost]]++);
-  const max=M.reduce((a,m)=>a+COSTW[m[3]],0);
-  $('#trayN').textContent=list.length;
-  $('#trayMeter').innerHTML=`<i style="width:${n[1]/max*100}%;background:#9AAB8E"></i><i style="width:${n[2]*2/max*100}%;background:#B8924A"></i><i style="width:${n[3]*3/max*100}%;background:#B06A4F"></i>`;
-  $('#trayTxt').textContent=`${n[3]} high · ${n[2]} medium · ${n[1]} low cost`;
-  $('#pickCount').textContent=list.length+' chosen';
-  $('#statIdeas').textContent=list.length;
-  $('#tray').classList.toggle('show',trayOn());
-}
-$('#ideaGroups').onclick=e=>{ const b=e.target.closest('.icard'); if(b) togglePick(b.dataset.id); };
-function togglePick(id){
-  if(picks.has(id)){ picks.delete(id); toast(BY[id].title+' removed'); } else { picks.add(id); toast(BY[id].title+' added to '+DAYN[BY[id].day]); }
-  savePicks(); renderAll();
-}
-$('#presetSig').onclick=()=>{ picks=new Set(SIGNATURE); savePicks(); renderAll(); toast('Signature set loaded'); };
-$('#presetAll').onclick=()=>{ picks=new Set(M.map(m=>m[0])); savePicks(); renderAll(); toast('Everything picked'); };
-$('#clearList').onclick=()=>{ picks=new Set(); savePicks(); renderAll(); toast('Cleared'); };
-$('#copyList').onclick=()=>{
-  const list=sorted(); if(!list.length){ toast('Choose a moment first'); return; }
-  let t='My IMPACT shortlist, General Manager Conference 2027 (concept, not a booking):\n';
-  [0,1,2].forEach(d=>{ const r=list.filter(o=>o.day===d); if(r.length) t+='\n'+DAYN[d]+'\n'+r.map(o=>'• '+o.time+'  '+o.title).join('\n')+'\n'; });
-  const fb=()=>{ const x=$('#copyFallback'); x.hidden=false; x.value=t; x.select(); toast('Press and hold to copy'); };
-  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast('Shortlist copied'),fb); else fb();
-};
+
+/* ---------- counts (the Make it yours section has been removed) ---------- */
+function renderBoard(){ const n=sorted().length; const pc=$('#pickCount'); if(pc) pc.textContent=n+' chosen'; const si=$('#statIdeas'); if(si) si.textContent=n; }
 
 /* ---------- THE ARC ---------- */
 function drawArc(){
@@ -1484,12 +1443,9 @@ function drawMap(){
   svg.innerHTML=h;
   $('#legend').innerHTML=live.length?live.map((s,i)=>`<button type="button" data-id="${s[0]}"><span class="n">${i+1}</span><span><b>${s[3]}</b><small>${s[4]}</small></span></button>`).join(''):'<p class="note">No dinner moments chosen yet.</p>';
 }
-$('#terrace').addEventListener('click',e=>{ const t=e.target.closest('[data-id]'); if(!t) return; spotOn=spotOn===t.dataset.id?null:t.dataset.id; drawMap(); });
 
 /* ---------- THE PLAN: days, health check, critical path ---------- */
-let openDate=store.get('srikandi-open-v1','');
-$('#openDate').value=openDate;
-$('#openDate').onchange=e=>{ openDate=e.target.value; store.set('srikandi-open-v1',openDate); renderPlan(); };
+let openDate='';
 function renderPlan(){
   const list=sorted();
   const days=[['Arrival','A welcome at the door'],['Day 1','A working day, then the Awarding Night Dinner'],['Day 2','Leave with the mountain']];
@@ -1572,9 +1528,8 @@ if(MY_MEDIA.heroVideo){
   v.onerror=()=>v.remove(); $('#'+id+' .scene').appendChild(v); v.play&&v.play().catch(()=>{});
 });
 
-function renderAll(){ renderDays(); renderBoard(); renderPlan(); renderBudget(); drawArc(); drawMap(); }
+function renderAll(){ renderDays(); renderBoard(); }
 renderAll();
-addEventListener('scroll',()=>{ $('#tray').classList.toggle('show',trayOn()); },{passive:true});
 
 $('#watchFilm').onclick=()=>{ openFilm(); };
 
